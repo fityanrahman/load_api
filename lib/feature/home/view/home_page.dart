@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:load_api/core/config/app_routes.dart';
 import 'package:load_api/feature/home/model/movie_model.dart';
 
 class HomePage extends StatelessWidget {
@@ -15,6 +17,7 @@ class HomePage extends StatelessWidget {
         final movie = movies[index];
 
         return ListTile(
+          onTap: () => context.pushNamed(AppRoutes.detail),
           leading: Image.network(
             'https://image.tmdb.org/t/p/w500/${movie.posterPath}',
             width: 100,
