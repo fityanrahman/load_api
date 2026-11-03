@@ -17,7 +17,7 @@ class DetailView extends StatelessWidget {
     // );
 
     return MultiBlocProvider(
-      providers: DetailProviders.providers,
+      providers: DetailProviders.providers(),
       child: DetailScreen(movieId: movieId),
     );
   }
