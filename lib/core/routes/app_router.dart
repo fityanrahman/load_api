@@ -18,12 +18,12 @@ final GoRouter appRouter = GoRouter(
       builder: (_, _) => const HomeScreen(),
     ),
     GoRoute(
-      path: '/${AppRoutes.detail}/:movieId',
+      path: '/${AppRoutes.detail}',
       name: AppRoutes.detail,
       builder: (_, state) {
-        final movieId = state.pathParameters['movieId'];
+        final movieId = state.extra as String;
 
-       return DetailScreen(movieId: movieId!,);
+       return DetailScreen(movieId: movieId,);
       },
     ),
   ],

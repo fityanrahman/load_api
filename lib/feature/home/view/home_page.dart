@@ -17,7 +17,7 @@ class HomePage extends StatelessWidget {
         final movie = movies[index];
 
         return ListTile(
-          onTap: () => context.pushNamed(AppRoutes.detail),
+          onTap: () => context.pushNamed(AppRoutes.detail, extra: movie.id.toString()),
           leading: Image.network(
             'https://image.tmdb.org/t/p/w500/${movie.posterPath}',
             width: 100,
