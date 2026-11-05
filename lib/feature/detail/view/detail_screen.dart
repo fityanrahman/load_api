@@ -54,7 +54,7 @@ class _DetailScreenState extends State<DetailScreen> {
                   child: DetailPage(movie: state.detail!),
                 );
               default:
-                return Center(child: Text('Initializating'));
+                return const Center(child: Text('Initializating'));
             }
           },
         ),

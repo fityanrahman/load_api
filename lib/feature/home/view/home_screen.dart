@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:load_api/feature/home/view/home_page.dart';
+import 'package:load_api/feature/container/adaptive_layout.dart';
 import 'package:load_api/feature/home/viewmodel/bloc/home_bloc.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -47,7 +47,7 @@ class _HomeScreenState extends State<HomeScreen> {
               case Status.success:
                 return RefreshIndicator(
                   onRefresh: () async => bloc.add(FetchMovie()),
-                  child: HomePage(movies: state.movies),
+                  child: AdaptiveLayout(movies: state.movies),
                 );
               default:
                 return Center(child: Text('Initializing'));
