@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:load_api/feature/detail/view/detail_screen.dart';
-import 'package:load_api/feature/detail/viewmodel/bloc/detail_bloc.dart';
+import 'package:load_api/feature/detail/view/detail_view.dart';
 import 'package:load_api/feature/home/model/movie_model.dart';
 import 'package:load_api/feature/home/view/home_page.dart';
 
@@ -19,7 +17,9 @@ class AdaptiveLayout extends StatefulWidget {
 class _AdaptiveLayoutState extends State<AdaptiveLayout> {
   String selectedMovieId = '';
   void onMovieSelected(String movieId) {
-    context.read<DetailBloc>().add(FetchDetail(movieId: movieId));
+    setState(() {
+      selectedMovieId = movieId;
+    });
   }
 
   @override
@@ -50,7 +50,11 @@ class _AdaptiveLayoutState extends State<AdaptiveLayout> {
               ),
             ),
             const VerticalDivider(),
-            Expanded(child: DetailScreen(movieId: selectedMovieId)),
+            Expanded(
+              child: selectedMovieId.isEmpty
+                  ? const Center(child: Text('Select a movie'))
+                  : DetailView(movieId: selectedMovieId),
+            ),
           ],
         ),
       ),

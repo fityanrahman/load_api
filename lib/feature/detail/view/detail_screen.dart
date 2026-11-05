@@ -31,6 +31,7 @@ class _DetailScreenState extends State<DetailScreen> {
             final status = state.status;
 
             switch (status) {
+              case DetailStatus.initial:
               case DetailStatus.loading:
                 return const Center(child: CircularProgressIndicator());
               case DetailStatus.failure:
@@ -53,8 +54,6 @@ class _DetailScreenState extends State<DetailScreen> {
                       bloc.add(FetchDetail(movieId: widget.movieId)),
                   child: DetailPage(movie: state.detail!),
                 );
-              default:
-                return const Center(child: Text('Initializating'));
             }
           },
         ),

@@ -16,10 +16,12 @@ class DetailView extends StatelessWidget {
     //   child: DetailScreen(movieId: movieId),
     // );
 
-    // return MultiBlocProvider(
-    //   providers: DetailProviders.providers(),
-    //   child: DetailScreen(movieId: movieId),
-    
-    return DetailScreen(movieId: movieId);
+    return MultiBlocProvider(
+      key: ValueKey(movieId),
+      providers: DetailProviders.providers(),
+      child: DetailScreen(movieId: movieId),
+    );
+
+    // return DetailScreen(movieId: movieId);
   }
 }
